@@ -20,6 +20,12 @@ python -m http.server 8000
 
 Open http://localhost:8000. No installation or build step is required.
 
+## Test website
+
+https://ashwin201974-ux.github.io/lingo-trail/
+
+GitHub Pages publishes the `main` branch from the repository root.
+
 ## Deploy
 
 Import the repository into a static hosting provider such as Vercel. Use the project root as the output directory and leave the build command empty.
