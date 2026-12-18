@@ -9,6 +9,12 @@ A mobile-friendly, concept-first mechanical engineering learning engine.
 
 Lessons introduce physical meaning, everyday examples, technical relationships where relevant, worked examples and review checkpoints. Module prerequisites guide progression. Review progress is self-reported and stored in the current browser.
 
+## Phase 3
+
+Each of the 22 modules includes a schematic visual. Selected modules include interactive relationship sliders. The mastery workflow guides learners through six stages from intuition to engineering judgment.
+
+Learners write and self-confirm reflections. The first four stages unlock subsequent lessons and modules. Notes and progress stay in the current browser. This is a self-assessment workflow, with no automated grading or question bank.
+
 ## Run locally
 
 Serve this directory with a static server.
