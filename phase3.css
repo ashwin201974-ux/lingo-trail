@@ -1,0 +1,24 @@
+.phase-diagram{margin:0 0 24px;padding:16px;background:linear-gradient(145deg,#f1f7f6,#e8f0f6);border:1px solid #d8e6e6}
+.phase-diagram svg{width:min(100%,460px);height:auto;display:block;margin:auto}
+.experiment{background:#edf5fb;border:1px solid #d0e1ef;padding:16px 18px;border-radius:13px;margin:18px 0;display:grid;gap:9px}
+.experiment label,.staged form>label:first-child{font-size:14px;font-weight:700}
+.experiment input{width:100%;accent-color:#087f73}
+.experiment output{color:#315c78;font-size:14px}
+.staged{margin-top:24px}
+.staged h2{margin:7px 0 12px}
+.stagebar{display:flex;gap:5px;margin:10px 0}
+.stagebar span{height:8px;flex:1;border-radius:8px;background:#dce5e8}
+.stagebar .passed{background:#087f73}
+.stagebar .current{background:#80bdb0}
+.staged form{display:grid;gap:10px}
+.staged textarea{width:100%;min-height:95px;resize:vertical;border:1px solid #b9cbd0;border-radius:9px;padding:10px;font:inherit;font-size:15px;background:white;color:#203344}
+.staged .confirm{display:flex;align-items:flex-start;gap:8px;font-size:14px}
+.confirm input{margin-top:5px;accent-color:#087f73}
+.staged small{display:block;color:#667887;margin-top:12px;font-size:12px}
+.reviewnotes,.reviewhelp{margin-top:16px;border-top:1px solid #dce4e8;padding-top:12px;font-size:14px}
+.reviewnotes summary{cursor:pointer;color:#087f73;font-weight:700}
+.reviewnotes p{font-size:14px;overflow-wrap:anywhere}
+.reviewhelp p{font-size:14px;color:#667887}
+.reviewhelp button{display:block;text-align:left;margin-bottom:6px}
+.nextlesson{margin:12px 0 0}
+
