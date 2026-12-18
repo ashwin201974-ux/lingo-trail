@@ -15,6 +15,12 @@ Each of the 22 modules includes a schematic visual. Selected modules include int
 
 Learners write and self-confirm reflections. The first four stages unlock subsequent lessons and modules. Notes and progress stay in the current browser. This is a self-assessment workflow, with no automated grading or question bank.
 
+## Phase 4
+
+Prediction labs cover all 22 modules. Learners adjust model inputs, enter a numerical prediction and receive immediate feedback. Repeated attempts reveal targeted hints and a reference result.
+
+The basic-application mastery stage requires a verified prediction for the module. Checks use a 1% relative tolerance with a small numerical floor. Reflections remain self-assessed. Labs run locally and do not use a generated question bank or an AI grading service.
+
 ## Run locally
 
 Serve this directory with a static server.
