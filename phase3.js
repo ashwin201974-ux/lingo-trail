@@ -1,0 +1,58 @@
+// Visual explanations and learner-led mastery reviews.
+const phaseStages=[
+ ['Intuition','Describe the physical situation in your own words.','I can explain what happens without relying on a formula.'],
+ ['Technical basics','Name the relevant quantities, symbols and units.','I can identify the quantities and their units.'],
+ ['Conceptual reasoning','Explain a relationship or a common misconception using the example.','I can justify the relationship or distinction.'],
+ ['Basic application','Work through the example and interpret the result. Include assumptions where relevant.','I can reproduce the example and explain the result.'],
+ ['Intermediate application','Extend the example by changing one assumption. Describe the effect and your reasoning.','I can explain the effect of a changed assumption.'],
+ ['Engineering judgment','Connect the concept to an engineering application and justify a modelling choice.','I can explain a practical trade-off or limitation.']
+];
+const line=(x,y,a,b,c='#35677c',w=2)=>'<line x1="'+x+'" y1="'+y+'" x2="'+a+'" y2="'+b+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round"/>';
+const box=(x,y,w,h,c='#d9eee8')=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="5" fill="'+c+'" stroke="#397b78" stroke-width="2"/>';
+const label=(x,y,t)=>'<text x="'+x+'" y="'+y+'" fill="#294553" font-size="12" font-family="system-ui,sans-serif">'+t+'</text>';
+const arrow=(x,y,a,b,c='#087f73')=>{let ang=Math.atan2(b-y,a-x),p=7;return line(x,y,a,b,c,3)+'<path d="M'+a+' '+b+' L'+(a-p*Math.cos(ang-.55))+' '+(b-p*Math.sin(ang-.55))+' L'+(a-p*Math.cos(ang+.55))+' '+(b-p*Math.sin(ang+.55))+'Z" fill="'+c+'"/>'};
+const circle=(x,y,r,c='#d9eee8')=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="#397b78" stroke-width="2"/>';
+const curve=(d,c='#087f73')=>'<path d="'+d+'" stroke="'+c+'" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>';
+function axes(x,y){return arrow(45,145,45,20)+arrow(45,145,320,145)+label(21,19,y)+label(323,150,x)}
+const visualMap={
+ T1:()=>[box(95,24,160,112),label(142,80,'System'),label(12,79,'Outside'),label(260,79,'Boundary'),line(255,75,263,75),'A boundary separates the chosen system from its surroundings.'],
+ T2:()=>[box(42,48,105,91),box(201,23,105,116),label(51,34,'Sample A'),label(211,17,'Sample B'),label(51,100,'m, V'),label(213,91,'2m, 2V'),'Identical material at the same state has the same density even when the amount doubles.'],
+ T3:()=>[box(54,52,245,58),box(138,45,17,72,'#b2d8e7'),arrow(196,81,158,81),label(63,86,'Gas'),label(205,65,'Force'),label(125,136,'Piston'),'Pressure acts normal to the piston face.'],
+ T4:()=>[axes('V','P'),curve('M70 55 L268 55'),curve('M70 55 L70 145 M268 55 L268 145','#93aeb7'),'<path d="M70 55H268V145H70Z" fill="#53b9a4" opacity=".18"/>',label(129,105,'Boundary work'),'For constant boundary pressure, the shaded area is P × ΔV.'],
+ T5:()=>[box(122,43,112,88),label(146,92,'Control volume'),arrow(19,86,120,86),arrow(236,86,335,86),label(18,70,'Inlet'),label(291,70,'Outlet'),arrow(178,44,178,15,'#c68228'),label(188,24,'Heat'),'A control-volume balance accounts for energy carried by flow and transferred across the boundary.'],
+ T6:()=>[axes('V','P'),curve('M75 40 Q145 94 280 117'),curve('M75 40 Q160 58 280 85','#4c74bc'),label(242,79,'Isothermal'),label(250,132,'Adiabatic'),'Illustrative ideal-gas expansion from the same initial state. The adiabatic path falls more steeply for a reversible expansion.'],
+ T7:()=>[box(102,55,146,65),label(129,92,'Heat engine'),arrow(175,18,175,53,'#c68228'),label(187,30,'Heat in'),arrow(248,87,330,87),label(259,74,'Work out'),arrow(175,122,175,160,'#4c74bc'),label(186,159,'Heat out'),'A heat engine receives heat, delivers work and rejects some heat.'],
+ T8:()=>[box(28,45,116,92,'#f6d3a1'),box(215,45,116,92,'#cfe1fa'),label(52,96,'Hot'),label(245,96,'Cold'),arrow(146,90,213,90,'#c68228'),label(148,76,'Heat'),'Heat transfer across a finite temperature difference generates entropy.'],
+ T9:()=>[axes('v','P'),curve('M103 145 Q115 45 180 30 Q253 52 286 145'),label(141,102,'Two phases'),label(54,82,'Liquid'),label(279,82,'Vapour'),'The schematic saturation dome separates the liquid–vapour mixture region from single-phase regions.'],
+ T10:()=>[axes('T','ω'),curve('M55 133 Q120 124 176 88 T280 26'),line(60,105,285,105,'#4c74bc'),label(204,99,'Constant ω'),'A simplified psychrometric view. Sensible heating at fixed humidity ratio moves horizontally to the right.'],
+ T11:()=>[axes('V','P'),curve('M90 117 Q140 57 205 35 L267 60 Q208 121 144 132 L90 117'),label(72,112,'1'),label(194,26,'2'),label(271,58,'3'),label(145,147,'4'),'A schematic closed P–V path. The enclosed area represents net boundary work for a quasistatic cycle.'],
+ M1:()=>[box(132,64,80,53,'#dbe7fb'),arrow(171,64,171,24),label(180,33,'Force'),label(145,95,'Body'),line(78,121,266,121),'A body can be modelled using forces and motion. The arrow shows a force direction.'],
+ M2:()=>[line(58,132,300,132),line(58,132,58,21),arrow(58,132,234,40),line(234,40,234,132,'#90a7b2'),line(58,40,234,40,'#90a7b2'),label(144,75,'F'),label(140,148,'Fx'),label(244,90,'Fy'),label(304,136,'x'),label(45,20,'y'),'Resolve a force into horizontal and vertical components along the selected axes.'],
+ M3:()=>[circle(68,104,12),line(68,104,279,104,'#397b78',7),arrow(270,102,270,33),label(282,43,'F'),line(68,133,270,133),label(142,151,'Moment arm d'),'A perpendicular force at distance d produces a moment of magnitude F × d.'],
+ M4:()=>[line(49,93,310,93,'#397b78',7),arrow(65,132,65,96),arrow(294,132,294,96),arrow(179,40,179,88,'#c68228'),label(31,148,'Reaction A'),label(253,148,'Reaction B'),label(192,44,'Load'),'A simply supported beam balances the applied load with support reactions.'],
+ M5:()=>[line(42,121,314,121),box(130,73,75,47,'#dbe7fb'),arrow(205,92,279,92),arrow(130,107,63,107,'#c68228'),label(223,80,'Push'),label(60,94,'Friction'),'For a block tending to slide right, friction on the block acts left.'],
+ M6:()=>[box(89,30,53,112,'#dbe7fb'),box(143,95,105,47,'#dbe7fb'),circle(153,107,5,'#ffcf8b'),label(162,104,'Centroid'),'The centroid of a composite area is its area-weighted average position. The marked point is illustrative.'],
+ M7:()=>[box(105,26,140,20,'#dbe7fb'),box(163,46,24,75,'#dbe7fb'),box(105,121,140,20,'#dbe7fb'),line(69,84,280,84,'#c68228'),label(281,89,'Axis'),'An I-section places material far from the horizontal centroidal axis, increasing its second moment of area.'],
+ M8:()=>[line(69,129,179,33,'#397b78',5),line(179,33,290,129,'#397b78',5),line(69,129,290,129,'#397b78',5),circle(69,129,5),circle(179,33,5),circle(290,129,5),arrow(179,4,179,24,'#c68228'),label(192,17,'Load'),'An ideal triangular truss transfers joint loads through axial member forces.'],
+ M9:()=>[axes('t','v'),curve('M45 130 L280 40'),label(149,67,'Constant acceleration'),'The slope of a velocity–time graph is acceleration.'],
+ M10:()=>[box(118,67,82,53,'#dbe7fb'),arrow(201,91,309,91),arrow(118,103,57,103,'#c68228'),label(238,77,'Push'),label(25,91,'Resistance'),label(139,99,'Mass'),'The net force is the vector sum of the applied forces.'],
+ M11:()=>[circle(168,85,56,'#dbe7fb'),circle(168,85,6),line(168,85,221,85),arrow(168,85,274,85),curve('M111 70 Q95 107 136 136','#c68228'),label(231,73,'Motion'),label(113,157,'Rotation'),'A rolling wheel combines motion of its centre with rotation about its centre.']
+};
+function visualFor(id){let a=visualMap[id]();let caption=a.pop();return '<figure class="diagram phase-diagram"><svg viewBox="0 0 360 172" role="img" aria-label="'+esc(caption)+'">'+a.join('')+'</svg><figcaption>'+esc(caption)+'</figcaption></figure>'}
+const experiments={
+ T2:{label:'Mass at fixed volume (kg)',min:1,max:10,initial:2,calc:n=>'At V = 0.002 m³, density = '+(n/0.002).toLocaleString()+' kg/m³.'},
+ T3:{label:'Gauge pressure (kPa)',min:-80,max:300,initial:100,calc:n=>'At atmospheric pressure 100 kPa, absolute pressure = '+(100+n)+' kPa.'},
+ T4:{label:'Volume increase (m³ × 0.01)',min:1,max:10,initial:3,calc:n=>'At constant pressure 200 kPa, boundary work = '+(200*n*0.01).toFixed(1)+' kJ.'},
+ M3:{label:'Perpendicular arm (m × 0.1)',min:1,max:10,initial:4,calc:n=>'With a perpendicular force of 50 N, moment = '+(50*n*.1).toFixed(1)+' N·m.'},
+ M5:{label:'Static friction coefficient (× 0.1)',min:1,max:8,initial:3,calc:n=>'At normal force 100 N, maximum static friction = '+(n*10)+' N.'},
+ M9:{label:'Speed on a 2 m radius curve (m/s)',min:1,max:10,initial:4,calc:n=>'Normal acceleration = '+(n*n/2).toFixed(1)+' m/s².'},
+ M10:{label:'Net force on a 10 kg body (N)',min:0,max:100,initial:20,calc:n=>'Acceleration = '+(n/10).toFixed(1)+' m/s².'},
+ M11:{label:'Angular speed of a 0.3 m wheel (rad/s)',min:1,max:20,initial:10,calc:n=>'Without slipping, centre speed = '+(n*.3).toFixed(1)+' m/s.'}
+};
+function experimentFor(id){let e=experiments[id];if(!e)return '';return '<section class="experiment"><b>Explore the relationship</b><label for="experimentRange">'+esc(e.label)+'</label><input id="experimentRange" type="range" min="'+e.min+'" max="'+e.max+'" value="'+e.initial+'"><output id="experimentResult">'+esc(e.calc(e.initial))+'</output></section>'}
+function masteryFor(m,i){let key=m.id+':'+i;let level=Math.min(6,saved.levels?.[key]||0);let s=phaseStages[Math.min(level,5)];
+return '<section class="mastery staged"><div class="kicker dark">MASTERY WORKFLOW</div><h2>'+(level===6?'All stages reviewed':s[0])+'</h2><div class="stagebar">'+phaseStages.map((_,j)=>'<span class="'+(j<level?'passed':j===level?'current':'')+'"></span>').join('')+'</div><p class="sub">'+level+' of 6 stages self-reviewed</p>'+(level===6?'<p>You have recorded a reflection for every stage. Revisit the lesson whenever you need practice.</p>':'<p>'+esc(s[1])+'</p><form id="masteryForm"><label for="reflection">Your learning notes</label><textarea id="reflection" required minlength="20" placeholder="Write your explanation or working here…"></textarea><label class="confirm"><input type="checkbox" required> '+esc(s[2])+'</label><button type="submit" class="primary">Save review and continue</button></form>')+'<small>Reviews are self-assessed and saved on this device.</small></section>'}
+document.addEventListener('input',e=>{if(e.target.id==='experimentRange'){let ex=experiments[currentModule().id];if(ex)document.getElementById('experimentResult').textContent=ex.calc(+e.target.value)}});
+document.addEventListener('submit',e=>{if(e.target.id!=='masteryForm')return;e.preventDefault();let note=document.getElementById('reflection').value.trim();if(note.length<20){notice('Add at least 20 characters of learning notes.');return}let m=currentModule(),key=m.id+':'+topic;let level=saved.levels?.[key]||0;if(level>=6)return;saved.levels||={};saved.notes||={};saved.notes[key]||={};saved.notes[key][level]=note;saved.levels[key]=level+1;if(level+1>=4)saved.read[key]=true;persist();render();notice(level+1===6?'All stages reviewed.':'Review saved. Next stage is ready.');});
+function reviewExtras(m,i){let key=m.id+':'+i,notes=saved.notes?.[key]||{},level=saved.levels?.[key]||0;return (Object.keys(notes).length?'<details class="reviewnotes"><summary>Previous learning notes</summary>'+Object.keys(notes).map(k=>'<p><b>'+esc(phaseStages[+k][0])+'</b><br>'+esc(notes[k])+'</p>').join('')+'</details>':'')+(level>=4?'<button class="back nextlesson" data-action="nextTopic">'+(i<m.lessons.length-1?'Next lesson':'Return to roadmap')+' →</button>':'')+'<div class="reviewhelp"><b>Need a refresher?</b><p>Revisit the lesson or its prerequisite modules.</p>'+m.deps.map(id=>'<button class="back" data-module="'+id+'">'+esc(id)+' · '+esc(courseData.find(x=>x.id===id).title)+'</button>').join('')+'</div>'}
+
