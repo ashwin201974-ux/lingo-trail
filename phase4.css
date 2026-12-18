@@ -1,0 +1,15 @@
+.prediction{border:1px solid #cbdedc;background:#f0f8f5;border-radius:15px;padding:18px;margin:22px 0}
+.prediction h2{margin:5px 0 9px;font-size:21px}
+.prediction p{font-size:15px;line-height:1.55}
+.labfields{display:flex;gap:10px;flex-wrap:wrap}
+.labfields label,.prediction form label{display:grid;gap:5px;font-size:13px;font-weight:700;flex:1;min-width:120px}
+.prediction input{width:100%;min-width:0;padding:9px 10px;background:#fff;color:#203344;border:1px solid #b8cdd0;border-radius:8px;font:inherit}
+.prediction form{display:grid;gap:9px;margin-top:14px}
+.prediction form .primary{justify-self:start}
+.prediction details{font-size:13px;margin-top:12px;color:#315c70}
+.prediction summary{cursor:pointer;font-weight:700}
+.prediction small{display:block;color:#607780;margin-top:10px;font-size:12px}
+#labFeedback:not(:empty){padding:10px 12px;border-radius:9px;margin-top:10px;font-size:14px;background:#e1eee9}
+#labFeedback.labbad{background:#fff0d9;color:#815413}
+#labFeedback.labgood{background:#d7f0e2;color:#175f42}
+
