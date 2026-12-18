@@ -1,36 +1,30 @@
-# LingoTrail
+# Mechanica Learning Lab
 
-A mobile-first Spanish learning demo inspired by the lesson paths and playful interactions of language-learning apps. All illustrations and course content are built into the project.
+A mobile-friendly, concept-first mechanical engineering learning engine.
 
-## Features
+## Courses
 
-- Responsive learning path with 12 sequential lessons and unit rewards
-- Translation exercises, feedback and optional Spanish speech playback
-- Practice mode, XP, hearts, gems and a daily streak
-- Daily quests, a demo league leaderboard and learner profile
-- Progress stored locally in the browser
+- Engineering Thermodynamics — 11 modules
+- Engineering Mechanics — 11 modules
+
+Lessons introduce physical meaning, everyday examples, technical relationships where relevant, worked examples and review checkpoints. Module prerequisites guide progression. Review progress is self-reported and stored in the current browser.
 
 ## Run locally
 
-Serve the project directory with any static web server. For example
+Serve this directory with a static server.
 
 ```sh
 python -m http.server 8000
 ```
 
-Open http://localhost:8000. No installation or build step is required.
+Open http://localhost:8000.
 
-## Test website
+## Live site
 
 https://ashwin201974-ux.github.io/lingo-trail/
 
-GitHub Pages publishes the `main` branch from the repository root.
+GitHub Pages publishes the main branch root.
 
-## Deploy
+## Scope
 
-Import the repository into a static hosting provider such as Vercel. Use the project root as the output directory and leave the build command empty.
-
-## About
-
-LingoTrail is an independent demonstration. It is not affiliated with Duolingo. The leaderboard includes fictional learners, and progress stays on the current browser.
-
+Phase 2 provides introductory lesson content and a learning interface. The question-bank engine and assessed adaptive mastery are deferred. Manufacturing and Industrial/Modern families are planned.
