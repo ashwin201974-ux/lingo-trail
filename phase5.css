@@ -1,0 +1,20 @@
+.phase5-review-guide,
+.phase5-worked{border:1px solid #cbdedc;background:#f6faf8;border-radius:12px;padding:14px 16px;margin:14px 0}
+.phase5-guide-title{font-size:14px;font-weight:800;color:#135c57}
+.phase5-review-guide ul{margin:8px 0 6px;padding-left:19px}
+.phase5-review-guide li{margin:5px 0;font-size:13px;line-height:1.45}
+.phase5-review-guide p,.phase5-worked p{font-size:14px;line-height:1.55}
+.phase5-review-guide p{margin:7px 0 0;color:#536a72}
+.phase5-worked{margin:22px 0;padding:18px}
+.phase5-worked h2{margin:5px 0 10px}
+.phase5-setup{font-weight:600}
+.phase5-diagram-note{padding:9px 11px;background:#edf4f5;border-radius:8px;color:#345865}
+.phase5-steps{padding-left:24px;margin:14px 0 0}
+.phase5-steps li{padding:0 0 9px 4px}
+.phase5-steps li::marker{color:#087f73;font-weight:800}
+.phase5-steps strong{color:#174c58}
+.phase5-steps p{margin:3px 0}
+@media(max-width:620px){
+  .phase5-review-guide,.phase5-worked{padding:12px}
+  .phase5-steps{padding-left:20px}
+}
