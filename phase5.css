@@ -18,3 +18,22 @@
   .phase5-review-guide,.phase5-worked{padding:12px}
   .phase5-steps{padding-left:20px}
 }
+
+.lesson-journey{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:18px 0 6px}
+.lesson-journey a{display:flex;align-items:center;gap:8px;min-height:42px;padding:8px 10px;border:1px solid #d5e2e3;border-radius:9px;background:#f7faf9;color:#174c58;text-decoration:none;font-size:13px;font-weight:750}
+.lesson-journey a:hover,.lesson-journey a:focus-visible{background:#eaf4f1;border-color:#80bdb0;outline:2px solid #168477;outline-offset:2px}
+.lesson-journey a span{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#dceee8;color:#087f73;font-size:11px}
+.lesson-orientation{margin:0 0 14px;color:#536a72;font-size:14px}
+.lesson-reading{scroll-behavior:smooth}
+.lesson-step{scroll-margin-top:18px;margin:18px 0;padding:16px;border:1px solid #dce7e7;border-radius:12px;background:#fff}
+.lesson-step-kicker{margin-bottom:4px;color:#087f73;font-size:11px;font-weight:850;letter-spacing:.08em}
+.lesson-step>h2{margin:4px 0 14px;font-size:21px}
+.lesson-step>h3{margin:18px 0 6px;font-size:16px;color:#294e5b}
+.lesson-step>.diagram{margin:10px auto 14px}
+.lesson-step>.experiment,.lesson-step>.prediction{margin-top:14px}
+.lesson-step>.mastery{margin-top:12px}
+@media(max-width:620px){
+  .lesson-journey{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .lesson-journey a{min-height:40px;padding:7px;font-size:12px}
+  .lesson-step{padding:12px;margin:14px 0}
+}
