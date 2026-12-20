@@ -23,7 +23,7 @@ The basic-application mastery stage requires a verified prediction for the modul
 
 ## Phase 5
 
-Phase 5 adds evidence prompts to each of the six learner-led mastery stages and one extended worked solution for the first lesson in every module. The worked solutions use the existing topic schematics as visual references.
+Phase 5 organizes each topic into four steps: understand, connect, apply and reflect. A small in-page map helps learners move through the lesson. It also adds evidence prompts to each of the six learner-led mastery stages and one extended worked solution for the first lesson in every module, using the existing topic schematics as visual references.
 
 Reviews remain self-assessed. Phase 5 does not add automated scoring, new progress fields, or a question bank.
 
