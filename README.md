@@ -21,6 +21,12 @@ Prediction labs cover all 22 modules. Learners adjust model inputs, enter a nume
 
 The basic-application mastery stage requires a verified prediction for the module. Checks use a 1% relative tolerance with a small numerical floor. Reflections remain self-assessed. Labs run locally and do not use a generated question bank or an AI grading service.
 
+## Phase 5
+
+Phase 5 adds evidence prompts to each of the six learner-led mastery stages and one extended worked solution for the first lesson in every module. The worked solutions use the existing topic schematics as visual references.
+
+Reviews remain self-assessed. Phase 5 does not add automated scoring, new progress fields, or a question bank.
+
 ## Run locally
 
 Serve this directory with a static server.
